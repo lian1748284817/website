@@ -1,0 +1,45 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import MachiningSimplePage from '@components/sections/machining/MachiningSimplePage.astro';
+import {
+  locales,
+  routeSegments,
+  siteContent,
+  type Locale,
+  type RouteKey,
+} from '@data/machiningSite';
+
+export function getStaticPaths() {
+  const pageRoutes = [
+    'about',
+    'capabilities',
+    'equipment',
+    'cases',
+    'quality',
+    'contact',
+  ] as const satisfies RouteKey[];
+
+  return locales.flatMap(locale =>
+    pageRoutes.map(route => ({
+      params: { locale, page: routeSegments[locale][route] },
+      props: { locale, route },
+    }))
+  );
+}
+
+const { locale, route } = Astro.props as {
+  locale: Locale;
+  route: Exclude<RouteKey, 'home'>;
+};
+const content = siteContent[locale];
+const pageTitle = `${content.nav[route]} | ${content.siteName}`;
+---
+
+<MainLayout
+  title={pageTitle}
+  lang={locale === 'zh' ? 'zh-CN' : locale}
+  customDescription={content.pageIntro[route]}
+  customOgTitle={pageTitle}
+>
+  <MachiningSimplePage locale={locale} route={route} />
+</MainLayout>

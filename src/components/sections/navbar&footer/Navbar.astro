@@ -1,41 +1,47 @@
 ---
-//Import relevant dependencies
 import ThemeIcon from '@components/ThemeIcon.astro';
 import NavLink from '@components/ui/links/NavLink.astro';
-import Authentication from '../misc/Authentication.astro';
-import enStrings from '@utils/navigation.ts';
-import frStrings from '@utils/fr/navigation.ts';
 import BrandLogo from '@components/BrandLogo.astro';
 import LanguagePicker from '@components/ui/LanguagePicker.astro';
+import {
+  getLocaleFromPath,
+  pathFor,
+  siteContent,
+  type RouteKey,
+} from '@data/machiningSite';
 
-// Select the correct translation based on the page's lang prop:
-const strings = Astro.currentLocale === 'fr' ? frStrings : enStrings;
-const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
+const locale = getLocaleFromPath(Astro.url.pathname);
+const content = siteContent[locale];
+const navKeys: RouteKey[] = [
+  'home',
+  'about',
+  'capabilities',
+  'equipment',
+  'cases',
+  'quality',
+  'contact',
+];
 ---
 
-{/* Main header component */}
 <header
   class="sticky inset-x-0 top-4 z-50 flex w-full flex-wrap text-sm md:flex-nowrap md:justify-start"
 >
-  {/* Navigation container */}
   <nav
-    class="relative mx-2 w-full rounded-[36px] border border-yellow-100/40 bg-yellow-50/60 px-4 py-3 backdrop-blur-md md:flex md:items-center md:justify-between md:px-6 md:py-0 lg:px-8 xl:mx-auto dark:border-neutral-700/40 dark:bg-neutral-800/80 dark:backdrop-blur-md"
+    class="relative mx-2 w-full rounded-lg border border-neutral-200/70 bg-white/85 px-4 py-3 shadow-sm backdrop-blur-md md:flex md:items-center md:justify-between md:px-6 md:py-0 lg:px-8 xl:mx-auto dark:border-neutral-700/70 dark:bg-neutral-900/85"
     aria-label="Global"
   >
     <div class="flex items-center justify-between">
-      {/* Brand logo */}
       <a
-        class="flex-none rounded-lg text-xl font-bold ring-zinc-500 outline-hidden focus-visible:ring-3 dark:ring-zinc-200 dark:focus:outline-hidden"
-        href={homeUrl}
-        aria-label="Brand"
+        class="flex-none rounded-lg ring-zinc-500 outline-hidden focus-visible:ring-3 dark:ring-zinc-200"
+        href={pathFor(locale, 'home')}
+        aria-label={content.siteName}
       >
-        <BrandLogo class="h-auto w-24" />
+        <BrandLogo label={content.siteName} />
       </a>
-      {/* Collapse toggle for smaller screens */}
       <div class="mr-5 ml-auto md:hidden">
         <button
           type="button"
-          class="hs-collapse-toggle flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-neutral-600 transition duration-300 hover:bg-neutral-200 disabled:pointer-events-none disabled:opacity-50 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:focus:outline-hidden"
+          class="hs-collapse-toggle flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-neutral-600 transition hover:bg-neutral-100 disabled:pointer-events-none disabled:opacity-50 dark:text-neutral-400 dark:hover:bg-neutral-800"
           data-hs-collapse="#navbar-collapse-with-animation"
           aria-controls="navbar-collapse-with-animation"
           aria-label="Toggle navigation"
@@ -71,30 +77,23 @@ const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
           </svg>
         </button>
       </div>
-      {/* ThemeIcon component specifically for smaller screens */}
       <span class="inline-block md:hidden">
         <ThemeIcon />
       </span>
     </div>
-    {/* Contains navigation links */}
     <div
       id="navbar-collapse-with-animation"
-      class="hs-collapse hidden grow basis-full overflow-hidden transition-all duration-300 md:block"
+      class="hs-collapse hidden grow basis-full transition-all duration-300 md:block md:overflow-visible"
     >
-      {/* Navigation links container */}
       <div
-        class="mt-5 flex flex-col gap-x-0 gap-y-4 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-4 md:gap-y-0 md:ps-7 lg:gap-x-7"
+        class="mt-5 flex flex-col gap-x-0 gap-y-4 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-4 md:gap-y-0 md:ps-7 lg:gap-x-5"
       >
-        {/* Navigation links and Authentication component */}
         {
-          strings.navBarLinks.map(link => (
-            <NavLink url={link.url} name={link.name} />
+          navKeys.map(route => (
+            <NavLink url={pathFor(locale, route)} name={content.nav[route]} />
           ))
         }
-
-        <Authentication />
         <LanguagePicker />
-        {/* ThemeIcon component specifically for larger screens */}
         <span class="hidden md:inline-block">
           <ThemeIcon />
         </span>
@@ -102,7 +101,7 @@ const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
     </div>
   </nav>
 </header>
-{/* Theme Appearance script to manage light/dark modes */}
+
 <script is:inline>
   const HSThemeAppearance = {
     init() {
@@ -122,10 +121,7 @@ const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
     setAppearance(theme, saveInStore = true, dispatchEvent = true) {
       const $resetStylesEl = this._resetStylesOnLoad();
 
-      if (saveInStore) {
-        localStorage.setItem('hs_theme', theme);
-      }
-
+      if (saveInStore) localStorage.setItem('hs_theme', theme);
       if (theme === 'auto') {
         theme = window.matchMedia('(prefers-color-scheme: dark)').matches
           ? 'dark'
@@ -135,14 +131,9 @@ const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
       document.querySelector('html').classList.remove('dark');
       document.querySelector('html').classList.remove('default');
       document.querySelector('html').classList.remove('auto');
+      document.querySelector('html').classList.add(this.getOriginalAppearance());
 
-      document
-        .querySelector('html')
-        .classList.add(this.getOriginalAppearance());
-
-      setTimeout(() => {
-        $resetStylesEl.remove();
-      });
+      setTimeout(() => $resetStylesEl.remove());
 
       if (dispatchEvent) {
         window.dispatchEvent(
@@ -196,7 +187,6 @@ const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : '/';
       $item.addEventListener('change', e => {
         HSThemeAppearance.setAppearance(e.target.checked ? 'dark' : 'default');
       });
-
       $item.checked = HSThemeAppearance.getAppearance() === 'dark';
     });
 

@@ -1,0 +1,24 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import MachiningHome from '@components/sections/machining/MachiningHome.astro';
+import { locales, siteContent, type Locale } from '@data/machiningSite';
+
+export function getStaticPaths() {
+  return locales.map(locale => ({
+    params: { locale },
+    props: { locale },
+  }));
+}
+
+const { locale } = Astro.props as { locale: Locale };
+const content = siteContent[locale];
+---
+
+<MainLayout
+  title={content.title}
+  lang={locale === 'zh' ? 'zh-CN' : locale}
+  customDescription={content.description}
+  customOgTitle={content.title}
+>
+  <MachiningHome locale={locale} />
+</MainLayout>

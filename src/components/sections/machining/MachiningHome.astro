@@ -1,0 +1,253 @@
+---
+import { Image } from 'astro:assets';
+import {
+  pageImages,
+  pathFor,
+  siteContent,
+  type Locale,
+} from '@data/machiningSite';
+
+const { locale } = Astro.props;
+const content = siteContent[locale as Locale];
+
+interface Props {
+  locale: Locale;
+}
+
+const cardClass =
+  'rounded-lg border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800';
+---
+
+<section
+  class="mx-auto grid max-w-[85rem] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:py-20 2xl:max-w-full"
+>
+  <div>
+    <p class="mb-4 text-sm font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
+      {content.siteName}
+    </p>
+    <h1
+      class="max-w-4xl text-4xl font-bold tracking-tight text-balance text-neutral-900 sm:text-5xl lg:text-6xl dark:text-neutral-100"
+    >
+      {content.home.heroTitle}
+    </h1>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-neutral-700 dark:text-neutral-300">
+      {content.home.heroSubtitle}
+    </p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a
+        href={pathFor(locale, 'contact')}
+        class="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus-visible:ring-3 focus-visible:ring-blue-300 focus-visible:outline-hidden"
+      >
+        {content.cta.inquiry}
+      </a>
+      <a
+        href={pathFor(locale, 'capabilities')}
+        class="inline-flex items-center justify-center rounded-lg border border-neutral-300 px-5 py-3 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-100 focus-visible:ring-3 focus-visible:ring-neutral-300 focus-visible:outline-hidden dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-700"
+      >
+        {content.cta.capabilities}
+      </a>
+    </div>
+  </div>
+  <div class="overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
+    <Image
+      src={pageImages.hero}
+      alt={content.home.heroTitle}
+      class="h-full min-h-[320px] w-full object-cover"
+      loading="eager"
+      format="avif"
+    />
+  </div>
+</section>
+
+<section class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 2xl:max-w-full">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      content.advantages.map(item => (
+        <div class={cardClass}>
+          <p class="text-sm leading-6 text-neutral-700 dark:text-neutral-300">
+            {item}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="mx-auto max-w-[85rem] px-4 py-12 sm:px-6 lg:px-8 2xl:max-w-full">
+  <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div>
+      <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
+        {content.home.capabilitiesTitle}
+      </h2>
+      <p class="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+        {content.pageIntro.capabilities}
+      </p>
+    </div>
+    <a
+      href={pathFor(locale, 'capabilities')}
+      class="text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-300"
+    >
+      {content.cta.capabilities}
+    </a>
+  </div>
+  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    {
+      content.capabilityCards.map(item => (
+        <article class={cardClass}>
+          <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+            {item.title}
+          </h3>
+          <p class="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+            {item.description}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<section class="mx-auto max-w-[85rem] px-4 py-12 sm:px-6 lg:px-8 2xl:max-w-full">
+  <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <div class="overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800">
+      <Image
+        src={pageImages.equipment}
+        alt={content.home.equipmentTitle}
+        class="h-80 w-full object-cover lg:h-[30rem]"
+        format="avif"
+      />
+    </div>
+    <div>
+      <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
+        {content.home.equipmentTitle}
+      </h2>
+      <p class="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+        {content.pageIntro.equipment}
+      </p>
+      <div class="mt-6 grid gap-4">
+        {
+          content.equipmentPreview.map(item => (
+            <article class="rounded-lg border border-neutral-200 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-800">
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-300">
+                    {item.category}
+                  </p>
+                  <h3 class="mt-2 text-lg font-bold text-neutral-900 dark:text-neutral-100">
+                    {item.name}
+                  </h3>
+                </div>
+                <span class="inline-flex rounded-lg bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200">
+                  {item.quantity}
+                </span>
+              </div>
+              <p class="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+                {item.purpose}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-[85rem] px-4 py-12 sm:px-6 lg:px-8 2xl:max-w-full">
+  <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div>
+      <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
+        {content.home.casesTitle}
+      </h2>
+      <p class="mt-3 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+        {content.pageIntro.cases}
+      </p>
+    </div>
+    <a
+      href={pathFor(locale, 'cases')}
+      class="text-sm font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-300"
+    >
+      {content.cta.cases}
+    </a>
+  </div>
+  <div class="grid gap-4 lg:grid-cols-3">
+    {
+      content.casePreview.map(item => (
+        <article class="overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
+          <div class="h-36 bg-neutral-100 dark:bg-neutral-700">
+            <Image
+              src={pageImages.cases}
+              alt={item.title}
+              class="h-full w-full object-cover"
+              format="avif"
+            />
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+              {item.title}
+            </h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {[item.industry, item.material, item.process].map(tag => (
+                <span class="rounded-lg bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <p class="mt-4 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+              {item.feature}
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<section class="mx-auto max-w-[85rem] px-4 py-12 sm:px-6 lg:px-8 2xl:max-w-full">
+  <div class="rounded-lg bg-neutral-900 p-6 text-white sm:p-8">
+    <div class="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+      <div>
+        <h2 class="text-3xl font-bold">{content.home.qualityTitle}</h2>
+        <p class="mt-3 text-sm leading-6 text-neutral-300">
+          {content.pageIntro.quality}
+        </p>
+        <a
+          href={pathFor(locale, 'quality')}
+          class="mt-6 inline-flex rounded-lg bg-white px-4 py-2 text-sm font-semibold text-neutral-900 transition hover:bg-neutral-100"
+        >
+          {content.nav.quality}
+        </a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          content.qualityWorkflow.map(item => (
+            <article class="rounded-lg border border-white/10 bg-white/5 p-5">
+              <p class="text-sm font-bold text-blue-300">{item.step}</p>
+              <h3 class="mt-2 font-bold text-white">{item.title}</h3>
+              <p class="mt-3 text-sm leading-6 text-neutral-300">
+                {item.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-[85rem] px-4 py-12 sm:px-6 lg:px-8 2xl:max-w-full">
+  <div class="grid gap-6 rounded-lg border border-neutral-200 bg-white p-6 shadow-sm lg:grid-cols-[1fr_auto] lg:items-center dark:border-neutral-700 dark:bg-neutral-800">
+    <div>
+      <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
+        {content.home.contactTitle}
+      </h2>
+      <p class="mt-3 max-w-3xl text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+        PDF, DWG, STEP, IGES, X_T, STL
+      </p>
+    </div>
+    <a
+      href={pathFor(locale, 'contact')}
+      class="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+    >
+      {content.cta.contact}
+    </a>
+  </div>
+</section>
