@@ -20,3 +20,9 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+# local dev server logs
+dev-server.*.log
+
+# client-provided source materials
+/机加工公司网站资料收集清单.docx(1).docx
+/设备.doc

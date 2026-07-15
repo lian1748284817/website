@@ -4,14 +4,14 @@ import NavLink from '@components/ui/links/NavLink.astro';
 import BrandLogo from '@components/BrandLogo.astro';
 import LanguagePicker from '@components/ui/LanguagePicker.astro';
 import {
+  getCommonMessages,
   getLocaleFromPath,
   pathFor,
-  siteContent,
   type RouteKey,
-} from '@data/machiningSite';
+} from '@/i18n';
 
 const locale = getLocaleFromPath(Astro.url.pathname);
-const content = siteContent[locale];
+const content = getCommonMessages(locale);
 const navKeys: RouteKey[] = [
   'home',
   'about',
@@ -131,7 +131,9 @@ const navKeys: RouteKey[] = [
       document.querySelector('html').classList.remove('dark');
       document.querySelector('html').classList.remove('default');
       document.querySelector('html').classList.remove('auto');
-      document.querySelector('html').classList.add(this.getOriginalAppearance());
+      document
+        .querySelector('html')
+        .classList.add(this.getOriginalAppearance());
 
       setTimeout(() => $resetStylesEl.remove());
 

@@ -1,14 +1,14 @@
 ---
 import BrandLogo from '@components/BrandLogo.astro';
 import {
+  getCommonMessages,
   getLocaleFromPath,
   pathFor,
-  siteContent,
   type RouteKey,
-} from '@data/machiningSite';
+} from '@/i18n';
 
 const locale = getLocaleFromPath(Astro.url.pathname);
-const content = siteContent[locale];
+const content = getCommonMessages(locale);
 const navKeys: RouteKey[] = [
   'about',
   'capabilities',
@@ -26,7 +26,9 @@ const navKeys: RouteKey[] = [
     <div class="grid gap-8 md:grid-cols-[1.2fr_1fr_1fr]">
       <div>
         <BrandLogo label={content.siteName} />
-        <p class="mt-4 max-w-md text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+        <p
+          class="mt-4 max-w-md text-sm leading-6 text-neutral-600 dark:text-neutral-400"
+        >
           {content.description}
         </p>
       </div>
@@ -55,7 +57,9 @@ const navKeys: RouteKey[] = [
         <h3 class="font-bold text-neutral-900 dark:text-neutral-100">
           {content.nav.contact}
         </h3>
-        <div class="mt-4 space-y-3 text-sm text-neutral-600 dark:text-neutral-400">
+        <div
+          class="mt-4 space-y-3 text-sm text-neutral-600 dark:text-neutral-400"
+        >
           <p>{content.placeholders.contactEmail}</p>
           <p>{content.placeholders.contactPhone}</p>
           <p>{content.placeholders.contactAddress}</p>
@@ -71,7 +75,8 @@ const navKeys: RouteKey[] = [
 
     <div class="mt-10 border-t border-neutral-200 pt-6 dark:border-neutral-700">
       <p class="text-sm text-neutral-500 dark:text-neutral-500">
-        © <span id="current-year"></span> {content.siteName}. {content.placeholders.footerNote}
+        © <span id="current-year"></span>
+        {content.siteName}. {content.placeholders.footerNote}
       </p>
     </div>
 

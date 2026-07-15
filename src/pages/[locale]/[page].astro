@@ -1,13 +1,19 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
-import MachiningSimplePage from '@components/sections/machining/MachiningSimplePage.astro';
+import MachiningAboutPage from '@components/sections/machining/MachiningAboutPage.astro';
+import MachiningCapabilitiesPage from '@components/sections/machining/MachiningCapabilitiesPage.astro';
+import MachiningCasesPage from '@components/sections/machining/MachiningCasesPage.astro';
+import MachiningContactPage from '@components/sections/machining/MachiningContactPage.astro';
+import MachiningEquipmentPage from '@components/sections/machining/MachiningEquipmentPage.astro';
+import MachiningQualityPage from '@components/sections/machining/MachiningQualityPage.astro';
 import {
+  getCommonMessages,
+  localeConfig,
   locales,
   routeSegments,
-  siteContent,
   type Locale,
   type RouteKey,
-} from '@data/machiningSite';
+} from '@/i18n';
 
 export function getStaticPaths() {
   const pageRoutes = [
@@ -31,15 +37,29 @@ const { locale, route } = Astro.props as {
   locale: Locale;
   route: Exclude<RouteKey, 'home'>;
 };
-const content = siteContent[locale];
+const content = getCommonMessages(locale);
 const pageTitle = `${content.nav[route]} | ${content.siteName}`;
 ---
 
 <MainLayout
   title={pageTitle}
-  lang={locale === 'zh' ? 'zh-CN' : locale}
+  lang={localeConfig[locale].htmlLang}
   customDescription={content.pageIntro[route]}
   customOgTitle={pageTitle}
 >
-  <MachiningSimplePage locale={locale} route={route} />
+  {
+    route === 'about' ? (
+      <MachiningAboutPage locale={locale} />
+    ) : route === 'capabilities' ? (
+      <MachiningCapabilitiesPage locale={locale} />
+    ) : route === 'equipment' ? (
+      <MachiningEquipmentPage locale={locale} />
+    ) : route === 'cases' ? (
+      <MachiningCasesPage locale={locale} />
+    ) : route === 'quality' ? (
+      <MachiningQualityPage locale={locale} />
+    ) : (
+      <MachiningContactPage locale={locale} />
+    )
+  }
 </MainLayout>

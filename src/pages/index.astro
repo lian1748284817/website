@@ -1,3 +1,17 @@
 ---
-return Astro.redirect('/zh/');
+import MainLayout from '@/layouts/MainLayout.astro';
+import MachiningHome from '@components/sections/machining/MachiningHome.astro';
+import { getCommonMessages } from '@/i18n';
+
+const locale = 'zh';
+const content = getCommonMessages(locale);
 ---
+
+<MainLayout
+  title={content.title}
+  lang="zh-CN"
+  customDescription={content.description}
+  customOgTitle={content.title}
+>
+  <MachiningHome locale={locale} />
+</MainLayout>

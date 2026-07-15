@@ -44,14 +44,14 @@ export const GET: APIRoute = async () => {
   );
 
   const manifest = {
-    short_name: 'ScrewFast',
-    name: 'ScrewFast',
+    short_name: 'Precision Machining',
+    name: 'Precision Machining Website',
     icons,
     display: 'minimal-ui',
     id: '/',
     start_url: '/',
-    theme_color: '#FFEDD5',
-    background_color: '#262626',
+    theme_color: '#1d4ed8',
+    background_color: '#f5f5f5',
   };
 
   return new Response(JSON.stringify(manifest));
