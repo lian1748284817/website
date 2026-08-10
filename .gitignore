@@ -1,11 +1,13 @@
 # build output
 dist/
+dist_*.zip
 # generated types
 .astro/
 .idea/
 
 # dependencies
 node_modules/
+.pnpm-store/
 
 # logs
 npm-debug.log*
