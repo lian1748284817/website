@@ -28,3 +28,11 @@ dev-server.*.log
 # client-provided source materials
 /机加工公司网站资料收集清单.docx(1).docx
 /设备.doc
+
+# workbuddy project data & temp files
+/.workbuddy/
+/tmp/
+contact.tmp
+*.tmp
+dist_new*.zip
+/网站缺失图片清单.docx

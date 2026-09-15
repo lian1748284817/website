@@ -7,7 +7,7 @@ export const capabilities = {
   overviewTitle: '能力总览',
   overviewIntro: `公司支持来图加工与来样评估，最小订单量可从 ${machiningFacts.capabilities.minimumOrderQuantity} 件起，并可承接小批量试制和万件级批量订单。`,
   processTitle: '主要加工工艺',
-  processNote: `铣削工件尺寸可参考至约 ${machiningFacts.capabilities.millingReferenceMillimeters} mm；稳定公差可参考 ${machiningFacts.capabilities.stableToleranceMillimeters} mm。最终能力需结合材料、结构、装夹、尺寸分布和检测方式确认。`,
+  processNote: `铣削工件尺寸可参考 ${machiningFacts.capabilities.millingReferenceMillimeters} mm；稳定公差可参考 ${machiningFacts.capabilities.stableToleranceMillimeters} mm。最终能力需结合材料、结构、装夹、尺寸分布和检测方式确认。`,
   reviewTitle: '报价与图纸评审重点',
   reviewItems: [
     '材料牌号、订单数量、用途和期望交期',
@@ -30,6 +30,10 @@ export const capabilities = {
     {
       title: '配套后处理',
       items: ['电镀', '发黑 / 氧化', '热处理', '喷涂 / 粉末涂装'],
+    },
+    {
+      title: '其它材料',
+      items: ['SKD11', 'DC53', '45号钢', '440C 等'],
     },
   ],
   productionTitle: '生产方式与公开参数',
@@ -93,7 +97,7 @@ export const capabilities = {
   capabilityCards: [
     {
       title: 'CNC 铣削',
-      description: `配置 850 型 CNC 加工设备，铣削工件尺寸可参考至约 ${machiningFacts.capabilities.millingReferenceMillimeters} mm，适用于多面、型腔、孔系和夹具类零件。`,
+      description: `配置 850 型 CNC 加工设备，铣削工件尺寸可参考 ${machiningFacts.capabilities.millingReferenceMillimeters} mm，适用于多面、型腔、孔系和夹具类零件。`,
     },
     {
       title: '三轴与四轴加工',
@@ -109,7 +113,7 @@ export const capabilities = {
       description: `配置 ${machiningFacts.equipment.drillTap650Count} 台 650 型钻攻设备，用于孔系、螺纹及批量零件加工。`,
     },
     {
-      title: '表面准备与清洁',
+      title: '表面处理',
       description:
         '配置喷砂、拉丝、超声波清洗和激光打标设备，并可配套多种表面处理。',
     },

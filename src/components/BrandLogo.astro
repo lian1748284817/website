@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import logoIcon from '@images/icon.png';
+
 const { label = 'Precision Machining', class: className = '' } = Astro.props;
 
 interface Props {
@@ -8,11 +11,13 @@ interface Props {
 ---
 
 <span class:list={['flex min-w-0 items-center gap-3', className]}>
-  <span
-    class="flex h-9 w-9 items-center justify-center text-sm font-bold text-neutral-900 dark:text-neutral-100"
-  >
-    PM
-  </span>
+  <Image
+    src={logoIcon}
+    alt={label}
+    class="h-9 w-9 rounded-md object-contain"
+    width={72}
+    height={72}
+  />
   <span
     class="max-w-28 truncate text-sm leading-tight font-bold text-neutral-900 sm:max-w-40 sm:text-base dark:text-neutral-100"
   >

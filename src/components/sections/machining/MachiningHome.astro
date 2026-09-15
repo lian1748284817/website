@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { pageImages } from '@data/machiningAssets';
+import { pageImages, caseCards, lfLogo } from '@data/machiningAssets';
+import { machiningFacts } from '@data/machiningFacts';
 import {
   getCommonMessages,
   getHomeMessages,
@@ -24,11 +25,20 @@ const cardClass =
   class="mx-auto grid max-w-[85rem] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:py-20 2xl:max-w-full"
 >
   <div>
-    <p
-      class="mb-4 text-sm font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-300"
-    >
-      {content.siteName}
-    </p>
+    <div
+      class="mb-4 flex items-center gap-2.5"
+    >{/* ← 眉标改为 LF Logo + 公司全称（修改意见2） */}
+      <Image
+        src={lfLogo}
+        alt={machiningFacts.companyNames[locale as Locale]}
+        class="h-9 w-auto"
+      />
+      <span
+        class="text-sm font-semibold tracking-wide text-blue-700 dark:text-white"
+      >
+        {machiningFacts.companyNames[locale as Locale]}
+      </span>
+    </div>
     <h1
       class="max-w-4xl text-4xl font-bold tracking-tight text-balance text-neutral-900 sm:text-5xl lg:text-6xl dark:text-neutral-100"
     >
@@ -42,13 +52,13 @@ const cardClass =
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
       <a
         href={pathFor(locale, 'contact')}
-        class="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus-visible:ring-3 focus-visible:ring-blue-300 focus-visible:outline-hidden"
-      >
+        class="inline-flex items-center justify-center rounded-lg border border-neutral-900 bg-neutral-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-neutral-700 focus-visible:ring-3 focus-visible:ring-neutral-400 focus-visible:outline-hidden dark:border-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+      >{/* ← 主按钮：白天黑底白字带边框，夜间白底黑字 */}
         {content.cta.inquiry}
       </a>
       <a
         href={pathFor(locale, 'capabilities')}
-        class="inline-flex items-center justify-center rounded-lg border border-neutral-300 px-5 py-3 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-100 focus-visible:ring-3 focus-visible:ring-neutral-300 focus-visible:outline-hidden dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-700"
+        class="inline-flex items-center justify-center rounded-lg border border-neutral-300 px-5 py-3 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-100 focus-visible:ring-3 focus-visible:ring-neutral-300 focus-visible:outline-hidden dark:border-white dark:text-white dark:hover:bg-neutral-700"
       >
         {content.cta.capabilities}
       </a>
@@ -60,7 +70,7 @@ const cardClass =
     <Image
       src={pageImages.hero}
       alt={homeContent.heroTitle}
-      class="h-full min-h-[320px] w-full object-cover"
+      class="aspect-[4/3] w-full object-cover" // ← 新图为 4:3 设计版（含Logo/文字），按原始比例完整显示
       loading="eager"
       format="avif"
     />
@@ -198,11 +208,11 @@ const cardClass =
   </div>
   <div class="grid gap-4 lg:grid-cols-3">
     {
-      homeContent.casePreview.map(item => (
+      homeContent.casePreview.map((item, index) => (
         <article class="overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
           <div class="h-36 bg-neutral-100 dark:bg-neutral-700">
             <Image
-              src={pageImages.cases}
+              src={caseCards[index]} // ← 案例卡片与案例页保持一致，一一对应三张实拍图（修改意见2）
               alt={item.title}
               class="h-full w-full object-cover"
               format="avif"
@@ -281,8 +291,8 @@ const cardClass =
     </div>
     <a
       href={pathFor(locale, 'contact')}
-      class="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
-    >
+      class="inline-flex items-center justify-center rounded-lg border border-neutral-900 bg-neutral-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-neutral-700 dark:border-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+    >{/* ← 底部询价按钮：白天黑底白字，夜间白底黑字 */}
       {content.cta.contact}
     </a>
   </div>

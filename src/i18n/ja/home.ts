@@ -3,7 +3,7 @@ import { machiningFacts } from '@data/machiningFacts';
 export const home = {
   heroTitle: '精密CNC加工とカスタム金属部品のOEM製造',
   heroSubtitle:
-    '図面検討、精密加工、表面処理、品質検査まで一貫して対応し、自動化、ドローン、映像、ロボット、医療、自動車などの精密部品を安定して供給します。',
+    '図面検討、精密加工、表面処理、品質検査まで一貫して対応し、自動化、ドローン、映像、ロボット、医療、自動車などの分野のFortune Global 500企業へ、安定かつ効率的な精密部品加工サービスを提供します。',
   capabilitiesTitle: '加工能力',
   equipmentTitle: '設備・生産体制',
   casesTitle: '代表的な加工実績',
@@ -19,7 +19,7 @@ export const home = {
     {
       title: 'CNCフライス加工',
       description:
-        'プレート、筐体、ブラケット、治具、複雑形状に対応し、約850 mmまでの加工サイズを図面に基づき検討します。',
+        'プレート、筐体、ブラケット、治具、複雑形状に対応し、800×500 mmまでの加工サイズを図面に基づき検討します。',
     },
     {
       title: '3軸・4軸加工',

@@ -42,7 +42,7 @@ export const equipment = {
     `${machiningFacts.equipment.grindingCount} grinding machines`,
     `${machiningFacts.equipment.conventionalLathe6140Count} model-6140 conventional lathe`,
     'Two-shift CNC production',
-    `Milling dimensions evaluated up to approximately ${machiningFacts.capabilities.millingReferenceMillimeters} mm`,
+    `Milling dimensions evaluated within ${machiningFacts.capabilities.millingReferenceMillimeters} mm`,
     '3-axis and 4-axis process evaluation',
   ],
   inspectionTitle: 'Inspection Equipment and Quality Support',

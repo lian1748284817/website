@@ -64,6 +64,10 @@ export const contact = {
       detail: '可通过邮件发送日文图纸说明，并扫描下方 LINE 二维码建立联系。',
     },
   ],
+  wechatTitle: '微信联系方式',
+  wechatText:
+    '国内客户可使用手机微信扫描二维码添加联系。添加时请注明公司、姓名和询价项目。',
+  wechatQrAlt: '力凡机电微信联系二维码',
   lineTitle: 'LINE 联系方式',
   lineText:
     '日本及海外客户可使用手机 LINE 扫描二维码添加联系。发送消息时请注明公司、姓名和询价项目。',

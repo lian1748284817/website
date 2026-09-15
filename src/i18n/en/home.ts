@@ -3,7 +3,7 @@ import { machiningFacts } from '@data/machiningFacts';
 export const home = {
   heroTitle: 'Precision CNC Machining and Custom Metal-Part OEM Manufacturing',
   heroSubtitle:
-    'From drawing review and precision machining to surface finishing and quality inspection, we manufacture reliable components for automation, drones, imaging, robotics, medical, automotive, and other precision applications.',
+    'From drawing review, precision machining, and surface treatment to quality inspection, we deliver stable and efficient precision parts machining services for Fortune 500 companies in automation, drones, imaging, robotics, medical, and automotive fields.',
   capabilitiesTitle: 'Machining Capabilities',
   equipmentTitle: 'Equipment and Production Setup',
   casesTitle: 'Representative Machining Cases',
@@ -19,7 +19,7 @@ export const home = {
     {
       title: 'CNC Milling',
       description:
-        'For plates, housings, brackets, fixtures, and complex cavities, with milling dimensions evaluated up to about 850 mm.',
+        'For plates, housings, brackets, fixtures, and complex cavities, with milling dimensions evaluated within 800 × 500 mm.',
     },
     {
       title: '3-Axis and 4-Axis Machining',

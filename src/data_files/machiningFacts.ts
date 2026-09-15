@@ -33,7 +33,7 @@ export const machiningFacts = {
     },
   },
   capabilities: {
-    millingReferenceMillimeters: '850',
+    millingReferenceMillimeters: '800×500',
     stableToleranceMillimeters: '0.01',
     cncRoughnessRa: '1.6',
     grindingRoughnessRaRange: '0.2–0.8',

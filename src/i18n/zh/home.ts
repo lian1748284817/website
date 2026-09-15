@@ -3,7 +3,7 @@ import { machiningFacts } from '@data/machiningFacts';
 export const home = {
   heroTitle: '精密 CNC 加工与定制金属零部件 OEM 制造',
   heroSubtitle:
-    '从图纸评审、精密加工、表面处理到品质检测，为自动化、无人机、影像、机器人、医疗和汽车等行业提供稳定、高效的精密零部件加工服务。',
+    '从图纸评审、精密加工、表面处理到品质检测，为自动化、无人机、影像、机器人、医疗和汽车等领域的世界500强企业提供稳定、高效的精密零部件加工服务。',
   capabilitiesTitle: '加工能力',
   equipmentTitle: '设备与生产配置',
   casesTitle: '代表性加工案例',
@@ -19,7 +19,7 @@ export const home = {
     {
       title: 'CNC 铣削',
       description:
-        '适用于板类、壳体、支架、夹具和复杂型腔零件，可结合图纸评估至约 850 mm 的铣削尺寸。',
+        '适用于板类、壳体、支架、夹具和复杂型腔零件，可结合图纸评估 800×500 mm 的铣削尺寸。',
     },
     {
       title: '三轴与四轴加工',

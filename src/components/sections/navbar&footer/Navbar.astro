@@ -1,7 +1,6 @@
 ---
 import ThemeIcon from '@components/ThemeIcon.astro';
 import NavLink from '@components/ui/links/NavLink.astro';
-import BrandLogo from '@components/BrandLogo.astro';
 import LanguagePicker from '@components/ui/LanguagePicker.astro';
 import {
   getCommonMessages,
@@ -27,17 +26,11 @@ const navKeys: RouteKey[] = [
   class="sticky inset-x-0 top-4 z-50 flex w-full flex-wrap text-sm md:flex-nowrap md:justify-start"
 >
   <nav
-    class="relative mx-2 w-full rounded-lg border border-neutral-200/70 bg-white/85 px-4 py-3 shadow-sm backdrop-blur-md md:flex md:items-center md:justify-between md:px-6 md:py-0 lg:px-8 xl:mx-auto dark:border-neutral-700/70 dark:bg-neutral-900/85"
+    class="relative mx-2 w-full rounded-lg border border-neutral-200/70 bg-white/85 px-4 py-3 shadow-sm backdrop-blur-md md:flex md:items-center md:justify-between md:px-12 md:py-0 lg:px-20 xl:mx-auto dark:border-neutral-700/70 dark:bg-neutral-900/85"
     aria-label="Global"
   >
     <div class="flex items-center justify-between">
-      <a
-        class="flex-none rounded-lg ring-zinc-500 outline-hidden focus-visible:ring-3 dark:ring-zinc-200"
-        href={pathFor(locale, 'home')}
-        aria-label={content.siteName}
-      >
-        <BrandLogo label={content.siteName} />
-      </a>
+      {/* ← 已移除 Logo 品牌区及点击跳首页功能 */}
       <div class="mr-5 ml-auto md:hidden">
         <button
           type="button"
@@ -86,8 +79,8 @@ const navKeys: RouteKey[] = [
       class="hs-collapse hidden grow basis-full transition-all duration-300 md:block md:overflow-visible"
     >
       <div
-        class="mt-5 flex flex-col gap-x-0 gap-y-4 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-4 md:gap-y-0 md:ps-7 lg:gap-x-5"
-      >
+        class="mt-5 flex flex-col gap-x-0 gap-y-4 md:mt-0 md:w-full md:flex-row md:items-center md:justify-center md:gap-x-4 md:gap-y-0 md:py-3 lg:gap-x-5" 
+      >{/* ← 按钮组居中紧凑排列，两端由 nav 内边距留白 */}
         {
           navKeys.map(route => (
             <NavLink url={pathFor(locale, route)} name={content.nav[route]} />

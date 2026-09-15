@@ -74,22 +74,21 @@ export const cases = {
       industry: '映像機器',
       material: 'SUS420',
       process: 'CNC加工 + 研削',
-      feature:
-        '1万個以上の生産経験。微小R、エッジ品質、量産安定性を重視します。',
+      feature: '微小R、エッジ品質、量産での安定性を重視します。',
     },
     {
       title: '民生カメラ用精密治具',
       industry: '電子機器',
       material: 'ステンレス',
       process: '精密CNC加工',
-      feature: '1万個以上の生産経験。微細バリ、作業面、拡大検査を重視します。',
+      feature: '微細バリ、接触面、拡大検査結果を重点管理します。',
     },
     {
       title: 'SUS304非磁性精密治具',
       industry: '精密組立',
       material: 'SUS304',
       process: 'CNC加工 + 精密研削',
-      feature: '数百個の生産経験。平面、平行関係、作業面の安定性を重視します。',
+      feature: '平行度、平面度、作業面の安定性を重点管理します。',
     },
   ],
 };

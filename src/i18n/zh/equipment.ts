@@ -38,7 +38,7 @@ export const equipment = {
     `${machiningFacts.equipment.grindingCount} 台磨削设备`,
     `${machiningFacts.equipment.conventionalLathe6140Count} 台 6140 型普通车床`,
     'CNC 生产采用两班制',
-    `铣削尺寸可参考至约 ${machiningFacts.capabilities.millingReferenceMillimeters} mm`,
+    `铣削尺寸可参考 ${machiningFacts.capabilities.millingReferenceMillimeters} mm`,
     '支持三轴与四轴加工评估',
   ],
   inspectionTitle: '检测设备与质量支持',

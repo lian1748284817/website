@@ -10,7 +10,7 @@ export const capabilities = {
   overviewTitle: '対応能力',
   overviewIntro: `図面支給加工と現物サンプルからの検討に対応します。最小${machiningFacts.capabilities.minimumOrderQuantity}個から、小ロット試作、1万個以上の量産案件まで個別に評価します。`,
   processTitle: '主な加工工程',
-  processNote: `フライス加工サイズは約${machiningFacts.capabilities.millingReferenceMillimeters} mmまで、安定公差は${machiningFacts.capabilities.stableToleranceMillimeters} mmを参考値として検討します。最終的な対応可否は材料、形状、治具、寸法配置、検査方法により決定します。`,
+  processNote: `フライス加工サイズは${machiningFacts.capabilities.millingReferenceMillimeters} mmまで、安定公差は${machiningFacts.capabilities.stableToleranceMillimeters} mmを参考値として検討します。最終的な対応可否は材料、形状、治具、寸法配置、検査方法により決定します。`,
   reviewTitle: '見積・図面検討項目',
   reviewItems: [
     '材料規格、数量、用途、希望納期',
@@ -33,6 +33,10 @@ export const capabilities = {
     {
       title: '手配可能な後処理',
       items: ['めっき', '黒染め / 酸化処理', '熱処理', '塗装 / 粉体塗装'],
+    },
+    {
+      title: 'その他材料',
+      items: ['SKD11', 'DC53', '45号鋼', '440C など'],
     },
   ],
   productionTitle: '生産形態・公開仕様',
@@ -97,7 +101,7 @@ export const capabilities = {
   capabilityCards: [
     {
       title: 'CNCフライス加工',
-      description: `850型CNC設備を使用し、約${machiningFacts.capabilities.millingReferenceMillimeters} mmまでの加工サイズを目安に、多面、ポケット、穴位置、治具部品を検討します。`,
+      description: `850型CNC設備を使用し、${machiningFacts.capabilities.millingReferenceMillimeters} mmまでの加工サイズを目安に、多面、ポケット、穴位置、治具部品を検討します。`,
     },
     {
       title: '3軸・4軸加工',
@@ -113,7 +117,7 @@ export const capabilities = {
       description: `${machiningFacts.equipment.drillTap650Count}台の650型設備により、穴、ねじ、ロット部品を効率的に加工します。`,
     },
     {
-      title: '表面準備・洗浄',
+      title: '表面処理',
       description:
         'サンドブラスト、ヘアライン、超音波洗浄、レーザーマーキングと各種表面処理手配に対応します。',
     },

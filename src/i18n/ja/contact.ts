@@ -68,6 +68,10 @@ export const contact = {
         '日本語の図面説明はメールで送付し、下のLINE QRコードからもご連絡いただけます。',
     },
   ],
+  wechatTitle: 'WeChat（微信）でのお問い合わせ',
+  wechatText:
+    '中国国内のお客様は、スマートフォンのWeChatでQRコードを読み取ってください。会社名、お名前、お問い合わせ内容をお知らせください。',
+  wechatQrAlt: 'LIFAN WeChatお問い合わせQRコード',
   lineTitle: 'LINEでのお問い合わせ',
   lineText:
     '日本・海外のお客様は、LINEアプリでQRコードを読み取ってください。最初のメッセージに会社名、お名前、案件概要をご記載ください。',

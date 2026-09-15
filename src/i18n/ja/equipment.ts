@@ -40,7 +40,7 @@ export const equipment = {
     `研削設備 ${machiningFacts.equipment.grindingCount}台`,
     `6140型汎用旋盤 ${machiningFacts.equipment.conventionalLathe6140Count}台`,
     'CNC生産は2交代制',
-    `フライス加工サイズは約${machiningFacts.capabilities.millingReferenceMillimeters} mmまでを目安に評価`,
+    `フライス加工サイズは${machiningFacts.capabilities.millingReferenceMillimeters} mmまでを目安に評価`,
     '3軸・4軸加工を検討可能',
   ],
   inspectionTitle: '検査設備・品質対応',

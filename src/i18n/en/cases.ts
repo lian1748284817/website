@@ -75,7 +75,7 @@ export const cases = {
       material: 'SUS420',
       process: 'CNC Machining + Grinding',
       feature:
-        '10,000+ piece experience focused on small radii, edge integrity, and batch consistency.',
+        'Small radii, edge integrity, and repeatability across production batches.',
     },
     {
       title: 'Consumer-Camera Precision Fixture',
@@ -83,15 +83,14 @@ export const cases = {
       material: 'Stainless Steel',
       process: 'Precision CNC Machining',
       feature:
-        '10,000+ piece experience focused on micro-burrs, working surfaces, and magnified checks.',
+        'Micro-burr control, contact surfaces, and magnified visual checks.',
     },
     {
       title: 'SUS304 Non-Magnetic Precision Fixture',
       industry: 'Precision Assembly',
       material: 'SUS304',
       process: 'CNC Machining + Precision Grinding',
-      feature:
-        'Hundreds-piece experience focused on flatness, parallel relationships, and working-surface stability.',
+      feature: 'Parallelism, flatness, and stable working surfaces.',
     },
   ],
 };

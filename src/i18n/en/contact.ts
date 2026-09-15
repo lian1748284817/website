@@ -70,6 +70,10 @@ export const contact = {
         'Send Japanese drawing notes by email or scan the LINE QR code below.',
     },
   ],
+  wechatTitle: 'Contact Us on WeChat',
+  wechatText:
+    'Customers in China can scan the QR code with WeChat to get in touch. Please include your company, name, and inquiry project.',
+  wechatQrAlt: 'LIFAN WeChat contact QR code',
   lineTitle: 'Contact Us on LINE',
   lineText:
     'International and Japanese customers can scan the QR code in LINE. Please include your company, name, and inquiry project in the first message.',

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { pageImages } from '@data/machiningAssets';
+import { pageImages, caseCards } from '@data/machiningAssets';
 import {
   getCasesMessages,
   getCommonMessages,
@@ -16,12 +16,6 @@ const { locale } = Astro.props;
 const content = getCommonMessages(locale);
 
 const casesContent = getCasesMessages(locale);
-
-const caseImages = [
-  pageImages.cases,
-  pageImages.capabilities,
-  pageImages.equipment,
-];
 ---
 
 <section
@@ -44,20 +38,7 @@ const caseImages = [
       >
         {casesContent.intro}
       </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a
-          href={pathFor(locale, 'capabilities')}
-          class="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus-visible:ring-3 focus-visible:ring-blue-300 focus-visible:outline-hidden"
-        >
-          {content.cta.capabilities}
-        </a>
-        <a
-          href={pathFor(locale, 'contact')}
-          class="inline-flex items-center justify-center rounded-lg border border-neutral-300 px-5 py-3 text-sm font-semibold text-neutral-800 transition hover:bg-neutral-100 focus-visible:ring-3 focus-visible:ring-neutral-300 focus-visible:outline-hidden dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-700"
-        >
-          {content.cta.inquiry}
-        </a>
-      </div>
+      <!-- ← 已删除顶部按钮对 -->
     </div>
     <div
       class="overflow-hidden rounded-lg border border-neutral-200 bg-neutral-100 shadow-sm dark:border-neutral-700 dark:bg-neutral-800"
@@ -72,37 +53,7 @@ const caseImages = [
   </div>
 </section>
 
-<section
-  class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 2xl:max-w-full"
->
-  <div class="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
-    <div>
-      <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
-        {casesContent.guideTitle}
-      </h2>
-      <p class="mt-4 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-        {casesContent.guideIntro}
-      </p>
-    </div>
-    <div class="grid gap-4 sm:grid-cols-2">
-      {
-        casesContent.guideItems.map(item => (
-          <article class="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
-            <p class="text-xs font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-300">
-              {item.label}
-            </p>
-            <h3 class="mt-3 text-lg font-bold text-neutral-900 dark:text-neutral-100">
-              {item.title}
-            </h3>
-            <p class="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
-              {item.description}
-            </p>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-</section>
+<!-- ← 已删除"案例信息如何公开"区块（修改意见2） -->
 
 <section
   class="mx-auto max-w-[85rem] px-4 py-12 sm:px-6 lg:px-8 2xl:max-w-full"
@@ -112,7 +63,7 @@ const caseImages = [
       {casesContent.cardsTitle}
     </h2>
     <p class="mt-4 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-      {casesContent.cardsIntro}
+      {content.pageIntro.cases} {/* ← 与首页案例区文案保持一致（修改意见2） */}
     </p>
   </div>
   <div class="grid gap-4 md:grid-cols-3">
@@ -121,7 +72,7 @@ const caseImages = [
         <article class="overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
           <div class="h-48 bg-neutral-100 dark:bg-neutral-700">
             <Image
-              src={caseImages[index % caseImages.length]}
+              src={caseCards[index]} // ← 与首页一致，一一对应三张实拍图（修改意见2）
               alt={item.title}
               class="h-full w-full object-cover"
               format="avif"
@@ -146,129 +97,8 @@ const caseImages = [
   </div>
 </section>
 
-<section
-  class="mx-auto max-w-[85rem] px-4 py-12 sm:px-6 lg:px-8 2xl:max-w-full"
->
-  <div
-    class="overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm dark:border-neutral-700 dark:bg-neutral-800"
-  >
-    <div class="grid lg:grid-cols-[0.95fr_1.05fr]">
-      <div class="min-h-80 bg-neutral-100 dark:bg-neutral-700">
-        <Image
-          src={pageImages.cases}
-          alt={casesContent.exampleCase.title}
-          class="h-full w-full object-cover"
-          format="avif"
-        />
-      </div>
-      <div class="p-6 sm:p-8">
-        <p
-          class="text-xs font-semibold tracking-wide text-blue-700 uppercase dark:text-blue-300"
-        >
-          {casesContent.exampleBadge}
-        </p>
-        <h2
-          class="mt-3 text-3xl font-bold text-neutral-900 dark:text-neutral-100"
-        >
-          {casesContent.exampleTitle}
-        </h2>
-        <h3
-          class="mt-6 text-2xl font-bold text-neutral-900 dark:text-neutral-100"
-        >
-          {casesContent.exampleCase.title}
-        </h3>
-        <dl class="mt-6 grid gap-3 sm:grid-cols-2">
-          <div class="rounded-lg bg-neutral-50 p-4 dark:bg-neutral-900">
-            <dt
-              class="text-xs font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400"
-            >
-              {casesContent.exampleCase.industryLabel}
-            </dt>
-            <dd
-              class="mt-2 text-sm font-bold text-neutral-900 dark:text-neutral-100"
-            >
-              {casesContent.exampleCase.industry}
-            </dd>
-          </div>
-          <div class="rounded-lg bg-neutral-50 p-4 dark:bg-neutral-900">
-            <dt
-              class="text-xs font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400"
-            >
-              {casesContent.exampleCase.materialLabel}
-            </dt>
-            <dd
-              class="mt-2 text-sm font-bold text-neutral-900 dark:text-neutral-100"
-            >
-              {casesContent.exampleCase.material}
-            </dd>
-          </div>
-          <div class="rounded-lg bg-neutral-50 p-4 dark:bg-neutral-900">
-            <dt
-              class="text-xs font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400"
-            >
-              {casesContent.exampleCase.processLabel}
-            </dt>
-            <dd
-              class="mt-2 text-sm font-bold text-neutral-900 dark:text-neutral-100"
-            >
-              {casesContent.exampleCase.process}
-            </dd>
-          </div>
-          <div class="rounded-lg bg-neutral-50 p-4 dark:bg-neutral-900">
-            <dt
-              class="text-xs font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400"
-            >
-              {casesContent.exampleCase.quantityLabel}
-            </dt>
-            <dd
-              class="mt-2 text-sm font-bold text-neutral-900 dark:text-neutral-100"
-            >
-              {casesContent.exampleCase.quantity}
-            </dd>
-          </div>
-        </dl>
-        <div class="mt-6 grid gap-5">
-          <div>
-            <h4
-              class="text-base font-bold text-neutral-900 dark:text-neutral-100"
-            >
-              {casesContent.exampleCase.descriptionTitle}
-            </h4>
-            <p
-              class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400"
-            >
-              {casesContent.exampleCase.description}
-            </p>
-          </div>
-          <div>
-            <h4
-              class="text-base font-bold text-neutral-900 dark:text-neutral-100"
-            >
-              {casesContent.exampleCase.challengeTitle}
-            </h4>
-            <p
-              class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400"
-            >
-              {casesContent.exampleCase.challenge}
-            </p>
-          </div>
-          <div>
-            <h4
-              class="text-base font-bold text-neutral-900 dark:text-neutral-100"
-            >
-              {casesContent.exampleCase.qualityTitle}
-            </h4>
-            <p
-              class="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400"
-            >
-              {casesContent.exampleCase.quality}
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- ← 已删除"案例详情"区块（修改意见2） -->
+
 
 <section
   class="mx-auto max-w-[85rem] px-4 py-12 sm:px-6 lg:px-8 2xl:max-w-full"
@@ -290,24 +120,5 @@ const caseImages = [
     </div>
   </div>
 </section>
+<!-- ← 已删除底部"发送图纸进行工艺评估"CTA 区块 -->
 
-<section
-  class="mx-auto max-w-[85rem] px-4 py-12 sm:px-6 lg:px-8 2xl:max-w-full"
->
-  <div
-    class="grid gap-6 rounded-lg bg-blue-700 p-6 text-white shadow-sm lg:grid-cols-[1fr_auto] lg:items-center"
-  >
-    <div>
-      <h2 class="text-2xl font-bold">{casesContent.ctaTitle}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-6 text-blue-100">
-        {casesContent.ctaText}
-      </p>
-    </div>
-    <a
-      href={pathFor(locale, 'contact')}
-      class="inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-blue-800 transition hover:bg-blue-50"
-    >
-      {content.cta.inquiry}
-    </a>
-  </div>
-</section>

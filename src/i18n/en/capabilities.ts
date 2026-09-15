@@ -8,7 +8,7 @@ export const capabilities = {
   overviewTitle: 'Capability Overview',
   overviewIntro: `We support build-to-print work and sample-based evaluation. Orders can start from ${machiningFacts.capabilities.minimumOrderQuantity} piece and extend to pilot runs and 10,000+ piece production programs.`,
   processTitle: 'Main Processes',
-  processNote: `Milling dimensions can be evaluated up to approximately ${machiningFacts.capabilities.millingReferenceMillimeters} mm, with stable tolerances referenced at ${machiningFacts.capabilities.stableToleranceMillimeters} mm. Final capability depends on material, geometry, workholding, dimension distribution, and inspection method.`,
+  processNote: `Milling dimensions are typically evaluated within ${machiningFacts.capabilities.millingReferenceMillimeters} mm, with stable tolerances referenced at ${machiningFacts.capabilities.stableToleranceMillimeters} mm. Final capability depends on material, geometry, workholding, dimension distribution, and inspection method.`,
   reviewTitle: 'Quotation and Drawing Review',
   reviewItems: [
     'Material grade, order quantity, application, and requested lead time',
@@ -36,6 +36,10 @@ export const capabilities = {
         'Heat Treatment',
         'Painting / Powder Coating',
       ],
+    },
+    {
+      title: 'Other Materials',
+      items: ['SKD11', 'DC53', '45# Steel', '440C, etc.'],
     },
   ],
   productionTitle: 'Production Modes and Public Parameters',
@@ -105,7 +109,7 @@ export const capabilities = {
   capabilityCards: [
     {
       title: 'CNC Milling',
-      description: `Model-850 CNC capacity supports milling dimensions evaluated up to approximately ${machiningFacts.capabilities.millingReferenceMillimeters} mm for multi-face, cavity, hole-pattern, and fixture work.`,
+      description: `Model-850 CNC capacity supports milling dimensions evaluated within ${machiningFacts.capabilities.millingReferenceMillimeters} mm for multi-face, cavity, hole-pattern, and fixture work.`,
     },
     {
       title: '3-Axis and 4-Axis Machining',
@@ -121,7 +125,7 @@ export const capabilities = {
       description: `${machiningFacts.equipment.drillTap650Count} model-650 machines support efficient hole, thread, and batch-component production.`,
     },
     {
-      title: 'Surface Preparation and Cleaning',
+      title: 'Surface Treatment',
       description:
         'Sandblasting, brushing, ultrasonic cleaning, and laser marking are available alongside coordinated finishing.',
     },
